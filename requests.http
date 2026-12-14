@@ -1,0 +1,32 @@
+### POST an echo -> returns a response object with id + timestamp
+POST http://localhost:8080/echo
+Content-Type: application/json
+
+{ "message": "hello" }
+
+### list stored items
+GET http://localhost:8080/items
+
+### raise a CRITICAL alert -> places an on-call notification via Exotel
+POST http://localhost:8080/alert
+Content-Type: application/json
+
+{
+  "serviceId": "svc-payments",
+  "severity": "CRITICAL",
+  "title": "Payment gateway timeout",
+  "dedupKey": "payments-latency-001"
+}
+
+### raise an INFO alert -> stored only, no call
+POST http://localhost:8080/alert
+Content-Type: application/json
+
+{
+  "serviceId": "svc-search",
+  "severity": "INFO",
+  "title": "Search latency slightly elevated"
+}
+
+### list incidents
+GET http://localhost:8080/incidents
